@@ -1,0 +1,62 @@
+---
+- name: check if terraform is installed
+  ansible.builtin.command:
+    argv:
+      - '{{ home_local_bin }}/terraform'
+      - version
+  failed_when: false
+  changed_when: false
+  register: terraform_version_cmd
+
+- name: download terraform
+  ansible.builtin.get_url:
+    url: '{{ terraform_archive_url }}'
+    dest: /tmp
+  when: terraform_version not in terraform_version_cmd.stdout
+  register: terraform_download
+
+- name: unarchive terraform
+  ansible.builtin.unarchive:
+    src: /tmp/{{ terraform_archive }}
+    dest: '{{ home_local_bin }}'
+    include:
+      - terraform
+    extra_opts:
+      - -j
+  when: terraform_version not in terraform_version_cmd.stdout
+
+- name: clean up terraform archive
+  ansible.builtin.file:
+    path: /tmp/{{ terraform_archive }}
+    state: absent
+
+- name: check if terraform-ls is installed
+  ansible.builtin.command:
+    argv:
+      - '{{ home_local_bin }}/terraform-ls'
+      - version
+  failed_when: false
+  changed_when: false
+  register: terraform_ls_version_cmd
+
+- name: download terraform-ls
+  ansible.builtin.get_url:
+    url: '{{ terraform_ls_archive_url }}'
+    dest: /tmp
+  when: terraform_ls_version not in terraform_ls_version_cmd.stdout
+  register: terraform_ls_download
+
+- name: unarchive terraform-ls
+  ansible.builtin.unarchive:
+    src: /tmp/{{ terraform_ls_archive }}
+    dest: '{{ home_local_bin }}'
+    include:
+      - terraform-ls
+    extra_opts:
+      - -j
+  when: terraform_ls_version not in terraform_ls_version_cmd.stdout
+
+- name: clean up terraform-ls archive
+  ansible.builtin.file:
+    path: /tmp/{{ terraform_ls_archive }}
+    state: absent

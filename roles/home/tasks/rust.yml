@@ -1,0 +1,32 @@
+---
+- name: check if rustup is installed
+  ansible.builtin.command:
+    argv:
+      - '{{ home_cargo_bin }}/rustup'
+      - -V
+  failed_when: false
+  changed_when: false
+  register: rustup_version_cmd
+
+- name: download rustup installer
+  ansible.builtin.get_url:
+    url: '{{ rustup_url }}'
+    dest: /tmp/rustup
+    mode: '0755'
+  when: rustup_version not in rustup_version_cmd.stdout
+  register: rustup_download
+
+- name: run rustup installer
+  ansible.builtin.command:
+    argv:
+      - /tmp/rustup
+      - --no-modify-path
+      - -c
+      - rust-analyzer
+      - -y
+  when: rustup_version not in rustup_version_cmd.stdout
+
+- name: clean up rustup installer
+  ansible.builtin.file:
+    path: /tmp/rustup
+    state: absent

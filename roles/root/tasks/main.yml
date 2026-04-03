@@ -1,0 +1,52 @@
+---
+- name: set hostname
+  ansible.builtin.hostname:
+    name: '{{ root.hostname }}'
+  become: true
+
+- name: add 1password dnf repo
+  ansible.builtin.yum_repository:
+    name: 1password-stable
+    description: 1Password Stable Channel
+    baseurl: https://downloads.1password.com/linux/rpm/stable/$basearch
+    gpgcheck: true
+    repo_gpgcheck: true
+    gpgkey: https://downloads.1password.com/linux/keys/1password.asc
+    enabled: true
+    state: present
+  become: true
+
+- name: ensure dnf packages
+  ansible.builtin.dnf:
+    name: '{{ item.name }}'
+    state: '{{ item.state }}'
+  loop:
+    - { name: 1password, state: present }
+    - { name: docker-cli, state: present }
+    - { name: emacs, state: present }
+    - { name: fakeroot, state: present }
+    - { name: google-chrome-stable, state: present }
+    - { name: gnome-tweaks, state: present }
+    - { name: nodejs, state: present }
+    - { name: tailscale, state: present }
+  become: true
+
+- name: add {{ ansible_facts["user_id"] }} to docker group
+  ansible.builtin.user:
+    name: '{{ ansible_facts["user_id"] }}'
+    groups: docker
+    append: true
+    state: present
+  become: true
+
+- name: ensure flatpaks
+  community.general.flatpak:
+    name: '{{ root.flatpaks | default([]) }}'
+  become: true
+
+- name: enable tailscaled and ensure it is running
+  ansible.builtin.service:
+    name: tailscaled
+    enabled: true
+    state: started
+

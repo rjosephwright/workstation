@@ -1,0 +1,70 @@
+---
+- name: check if zig is installed
+  ansible.builtin.command:
+    argv:
+      - '{{ home_local_bin }}/zig'
+      - version
+  failed_when: false
+  changed_when: false
+  register: zig_version_cmd
+
+- name: download zig
+  ansible.builtin.get_url:
+    url: '{{ zig_archive_url }}'
+    dest: /tmp
+  when: zig_version not in zig_version_cmd.stdout
+  register: zig_download
+
+- name: unarchive zig
+  ansible.builtin.unarchive:
+    src: /tmp/{{ zig_archive }}
+    dest: '{{ home_local }}'
+  when: zig_version not in zig_version_cmd.stdout
+
+- name: clean up zig archive
+  ansible.builtin.file:
+    path: /tmp/{{ zig_archive }}
+    state: absent
+  when: zig_download is changed
+
+- name: create zig symlinks
+  ansible.builtin.file:
+    src: '{{ item.src }}'
+    dest: '{{ item.dest }}'
+    state: link
+    force: true
+  loop:
+    - src: '{{ home_local }}/{{ zig_archive_dir }}'
+      dest: '{{ home_local }}/zig'
+    - src: '{{ home_local }}/{{ zig_archive_dir }}/zig'
+      dest: '{{ home_local_bin }}/zig'
+  when: zig_version not in zig_version_cmd.stdout
+
+- name: check if zls is installed
+  ansible.builtin.command:
+    argv:
+      - '{{ home_local_bin }}/zls'
+      - version
+  failed_when: false
+  changed_when: false
+  register: zls_version_cmd
+
+- name: download zls
+  ansible.builtin.get_url:
+    url: '{{ zls_archive_url }}'
+    dest: /tmp
+  when: zls_version not in zls_version_cmd.stdout
+  register: zls_download
+
+- name: unarchive zls
+  ansible.builtin.unarchive:
+    src: /tmp/{{ zls_archive }}
+    dest: '{{ home_local_bin }}'
+    include: zls
+  when: zls_version not in zls_version_cmd.stdout
+
+- name: clean up zls archive
+  ansible.builtin.file:
+    path: /tmp/{{ zls_archive }}
+    state: absent
+  when: zls_download is changed

@@ -1,0 +1,8 @@
+---
+- name: link completion files
+  ansible.builtin.file:
+    src: '{{ item }}'
+    dest: '{{ home_local_share_bash_completion }}/{{ item | basename }}'
+    state: link
+    force: true
+  loop: '{{ home.completions | default([]) }}'

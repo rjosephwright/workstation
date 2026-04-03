@@ -1,0 +1,31 @@
+---
+- name: check if gh is installed
+  ansible.builtin.command:
+    argv:
+      - '{{ home_local_bin }}/gh'
+      - version
+  failed_when: false
+  changed_when: false
+  register: gh_version_cmd
+
+- name: download gh
+  ansible.builtin.get_url:
+    url: '{{ gh_archive_url }}'
+    dest: /tmp
+  when: gh_version not in gh_version_cmd.stdout
+  register: gh_download
+
+- name: unarchive gh
+  ansible.builtin.unarchive:
+    src: /tmp/{{ gh_archive }}
+    dest: '{{ home_local_bin }}'
+    extra_opts:
+      - --xform
+      - 's|^{{ gh_archive_dir }}/bin/||'
+      - '{{ gh_archive_dir }}/bin/gh'
+  when: gh_version not in gh_version_cmd.stdout
+
+- name: clean up gh archive
+  ansible.builtin.file:
+    path: /tmp/{{ gh_archive }}
+    state: absent

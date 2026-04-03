@@ -1,0 +1,17 @@
+root:
+  flatpaks: []
+  hostname: dashi
+home:
+  git_config:
+    user.email: rjosephwright@gmail.com
+    user.name: Joseph Wright
+  npm_packages:
+    - '@github/copilot-language-server'
+    - bash-language-server
+    - oh-my-opencode
+    - opencode-ai
+    - pyright
+    - typescript
+    - typescript-language-server
+    - yaml-language-server
+  zig_version: 0.15.2

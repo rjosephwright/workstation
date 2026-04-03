@@ -1,0 +1,16 @@
+---
+- name: check if aws-iam-authenticator is installed
+  ansible.builtin.command:
+    argv:
+      - '{{ home_local_bin }}/aws-iam-authenticator'
+      - version
+  failed_when: false
+  changed_when: false
+  register: aws_iam_auth_version_cmd
+
+- name: download aws-iam-authenticator
+  ansible.builtin.get_url:
+    url: '{{ aws_iam_auth_bin_url }}'
+    dest: '{{ home_local_bin }}/aws-iam-authenticator'
+    mode: '0755'
+  when: aws_iam_auth_version not in aws_iam_auth_version_cmd.stdout

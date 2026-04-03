@@ -1,0 +1,18 @@
+- hosts: localhost
+  connection: local
+
+  tasks:
+    - name: include root role
+      ansible.builtin.include_role:
+        name: root
+      vars:
+        root: '{{ root }}'
+      tags:
+        - root
+    - name: include home role
+      ansible.builtin.include_role:
+        name: home
+      vars:
+        home: '{{ home }}'
+      tags:
+        - home
