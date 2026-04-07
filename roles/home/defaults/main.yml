@@ -3,56 +3,56 @@ code_dir: '{{ ansible_facts["user_dir"] }}/code'
 emacs_dir: '{{ ansible_facts["user_dir"] }}/.emacs.d'
 home_cargo_bin: '{{ ansible_facts["user_dir"] }}/.cargo/bin'
 home_local: '{{ ansible_facts["user_dir"] }}/.local'
-home_local_bin: '{{ home_local }}/bin'
-home_local_share_bash_completion: '{{ home_local }}/share/bash-completion'
-npm_pkg_dir: '{{ home_local }}/npm-packages'
+home_local_bin: "{{ home_local }}/bin"
+home_local_share_bash_completion: "{{ home_local }}/share/bash-completion"
+npm_pkg_dir: "{{ home_local }}/npm-packages"
 
 gh_version_default: 2.89.0
-gh_version: '{{ home.gh_version | default(gh_version_default) }}'
+gh_version: "{{ home.gh_version | default(gh_version_default) }}"
 gh_archive_dir: gh_{{ gh_version }}_linux_amd64
-gh_archive: '{{ gh_archive_dir }}.tar.gz'
+gh_archive: "{{ gh_archive_dir }}.tar.gz"
 gh_archive_url: https://github.com/cli/cli/releases/download/v{{ gh_version }}/{{ gh_archive }}
 
 go_bin: '{{ ansible_facts["user_dir"] }}/go/bin'
 go_version_default: 1.25.6
-go_version: '{{ home.go_version | default(go_version_default) }}'
+go_version: "{{ home.go_version | default(go_version_default) }}"
 go_go_version: go{{ go_version }}
 go_archive: go{{ go_version }}.linux-amd64.tar.gz
 go_archive_url: https://dl.google.com/go/{{ go_archive }}
 
 gopls_version_default: 0.21.0
-gopls_version: '{{ home.gopls_version | default(gopls_version_default) }}'
+gopls_version: "{{ home.gopls_version | default(gopls_version_default) }}"
 gopls_source_url: golang.org/x/tools/gopls@v{{ gopls_version }}
 
 zig_version_default: 0.15.1
-zig_version: '{{ home.zig_version | default(zig_version_default) }}'
+zig_version: "{{ home.zig_version | default(zig_version_default) }}"
 zig_archive_dir: zig-x86_64-linux-{{ zig_version }}
-zig_archive: '{{ zig_archive_dir }}.tar.xz'
+zig_archive: "{{ zig_archive_dir }}.tar.xz"
 zig_archive_url: https://ziglang.org/download/{{ zig_version }}/{{ zig_archive }}
 
 zls_version_default: 0.15.1
-zls_version: '{{ home.zls_version | default(zls_version_default) }}'
+zls_version: "{{ home.zls_version | default(zls_version_default) }}"
 zls_archive_dir: zls-x86_64-linux-{{ zls_version }}
-zls_archive: '{{ zls_archive_dir }}.tar.xz'
+zls_archive: "{{ zls_archive_dir }}.tar.xz"
 zls_archive_url: https://builds.zigtools.org/{{ zls_archive }}
 
 terraform_version_default: 1.14.6
-terraform_version: '{{ home.terrform_version | default(terraform_version_default) }}'
+terraform_version: "{{ home.terrform_version | default(terraform_version_default) }}"
 terraform_archive: terraform_{{ terraform_version }}_linux_amd64.zip
 terraform_archive_url: https://releases.hashicorp.com/terraform/{{ terraform_version }}/{{ terraform_archive }}
 
 terraform_ls_version_default: 0.38.5
-terraform_ls_version: '{{ home.terrform_ls_version | default(terraform_ls_version_default) }}'
+terraform_ls_version: "{{ home.terrform_ls_version | default(terraform_ls_version_default) }}"
 terraform_ls_archive: terraform-ls_{{ terraform_ls_version }}_linux_amd64.zip
 terraform_ls_archive_url: https://releases.hashicorp.com/terraform-ls/{{ terraform_ls_version }}/{{ terraform_ls_archive }}
 
 aws_iam_auth_version_default: 0.7.11
-aws_iam_auth_version: '{{ home.aws_iam_auth_version | default(aws_iam_auth_version_default) }}'
+aws_iam_auth_version: "{{ home.aws_iam_auth_version | default(aws_iam_auth_version_default) }}"
 aws_iam_auth_bin: aws-iam-authenticator_{{ aws_iam_auth_version }}_linux_amd64
 aws_iam_auth_bin_url: https://github.com/kubernetes-sigs/aws-iam-authenticator/releases/download/v{{ aws_iam_auth_version }}/{{ aws_iam_auth_bin }}
 
 kubectl_version_default: 1.34.5
-kubectl_version: '{{ home.kubectl_version | default(kubectl_version_default) }}'
+kubectl_version: "{{ home.kubectl_version | default(kubectl_version_default) }}"
 kubectl_bin_url: https://dl.k8s.io/release/v{{ kubectl_version }}/bin/linux/amd64/kubectl
 
 helm_version_default: 4.1.3

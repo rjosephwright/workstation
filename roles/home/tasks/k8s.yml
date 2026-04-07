@@ -2,7 +2,7 @@
 - name: check if kubectl is installed
   ansible.builtin.command:
     argv:
-      - '{{ home_local_bin }}/kubectl'
+      - "{{ home_local_bin }}/kubectl"
       - version
   failed_when: false
   changed_when: false
@@ -10,9 +10,9 @@
 
 - name: download kubectl
   ansible.builtin.get_url:
-    url: '{{ kubectl_bin_url }}'
-    dest: '{{ home_local_bin }}/kubectl'
-    mode: '0755'
+    url: "{{ kubectl_bin_url }}"
+    dest: "{{ home_local_bin }}/kubectl"
+    mode: "0755"
   when: kubectl_version not in kubectl_version_cmd.stdout
 
 - name: check if helm is installed
