@@ -55,6 +55,11 @@ kubectl_version_default: 1.34.5
 kubectl_version: '{{ home.kubectl_version | default(kubectl_version_default) }}'
 kubectl_bin_url: https://dl.k8s.io/release/v{{ kubectl_version }}/bin/linux/amd64/kubectl
 
+helm_version_default: 4.1.3
+helm_version: "{{ home.helm_version | default(helm_version_default) }}"
+helm_archive: helm-v{{ helm_version }}-linux-amd64.tar.gz
+helm_archive_url: https://get.helm.sh/{{ helm_archive }}
+
 rust_analyzer_version: 0.3.2811
 rustup_version: 1.28.2
 rustup_url: https://sh.rustup.rs

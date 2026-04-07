@@ -58,7 +58,7 @@
 
 - include_tasks: go.yml
 
-- include_tasks: kubectl.yml
+- include_tasks: k8s.yml
 
 - include_tasks: rust.yml
 

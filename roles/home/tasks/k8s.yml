@@ -1,0 +1,48 @@
+---
+- name: check if kubectl is installed
+  ansible.builtin.command:
+    argv:
+      - '{{ home_local_bin }}/kubectl'
+      - version
+  failed_when: false
+  changed_when: false
+  register: kubectl_version_cmd
+
+- name: download kubectl
+  ansible.builtin.get_url:
+    url: '{{ kubectl_bin_url }}'
+    dest: '{{ home_local_bin }}/kubectl'
+    mode: '0755'
+  when: kubectl_version not in kubectl_version_cmd.stdout
+
+- name: check if helm is installed
+  ansible.builtin.command:
+    argv:
+      - "{{ home_local_bin }}/helm"
+      - version
+      - --template
+      - "{% raw %}{{.Version}}{% endraw %}"
+  failed_when: false
+  changed_when: false
+  register: helm_version_cmd
+
+- name: download helm
+  ansible.builtin.get_url:
+    url: "{{ helm_archive_url }}"
+    dest: /tmp
+  when: helm_version not in helm_version_cmd.stdout
+
+- name: unarchive helm
+  ansible.builtin.unarchive:
+    src: /tmp/{{ helm_archive }}
+    dest: "{{ home_local_bin }}"
+    extra_opts:
+      - --xform
+      - "s|^linux-amd64/||"
+      - linux-amd64/helm
+  when: helm_version not in helm_version_cmd.stdout
+
+- name: clean up helm archive
+  ansible.builtin.file:
+    path: /tmp/{{ helm_archive }}
+    state: absent
