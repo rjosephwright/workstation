@@ -14,4 +14,4 @@ home:
     - typescript
     - typescript-language-server
     - yaml-language-server
-  zig_version: 0.15.2
+  zig_version: 0.16.0

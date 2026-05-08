@@ -14,7 +14,7 @@ gh_archive: "{{ gh_archive_dir }}.tar.gz"
 gh_archive_url: https://github.com/cli/cli/releases/download/v{{ gh_version }}/{{ gh_archive }}
 
 go_bin: '{{ ansible_facts["user_dir"] }}/go/bin'
-go_version_default: 1.25.6
+go_version_default: 1.26.2
 go_version: "{{ home.go_version | default(go_version_default) }}"
 go_go_version: go{{ go_version }}
 go_archive: go{{ go_version }}.linux-amd64.tar.gz
@@ -24,13 +24,13 @@ gopls_version_default: 0.21.0
 gopls_version: "{{ home.gopls_version | default(gopls_version_default) }}"
 gopls_source_url: golang.org/x/tools/gopls@v{{ gopls_version }}
 
-zig_version_default: 0.15.1
+zig_version_default: 0.16.0
 zig_version: "{{ home.zig_version | default(zig_version_default) }}"
 zig_archive_dir: zig-x86_64-linux-{{ zig_version }}
 zig_archive: "{{ zig_archive_dir }}.tar.xz"
 zig_archive_url: https://ziglang.org/download/{{ zig_version }}/{{ zig_archive }}
 
-zls_version_default: 0.15.1
+zls_version_default: 0.16.0
 zls_version: "{{ home.zls_version | default(zls_version_default) }}"
 zls_archive_dir: zls-x86_64-linux-{{ zls_version }}
 zls_archive: "{{ zls_archive_dir }}.tar.xz"
