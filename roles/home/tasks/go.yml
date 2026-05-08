@@ -40,7 +40,8 @@
       dest: '{{ home_local }}/go'
     - src: '{{ home_local }}/go{{ go_version }}/bin/go'
       dest: '{{ home_local_bin }}/go'
-  when: go_go_version not in go_version_cmd.stdout
+    - src: '{{ home_local }}/go{{ go_version }}/bin/gofmt'
+      dest: '{{ home_local_bin }}/gofmt'
 
 - name: check if gopls is installed
   ansible.builtin.command:
