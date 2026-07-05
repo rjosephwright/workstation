@@ -28,6 +28,8 @@
     - { name: google-chrome-stable, state: present }
     - { name: gnome-tweaks, state: present }
     - { name: nodejs, state: present }
+    - { name: ripgrep, state: present }
+    - { name: socat, state: present }
     - { name: tailscale, state: present }
   become: true
 
