@@ -13,6 +13,20 @@ gh_archive_dir: gh_{{ gh_version }}_linux_amd64
 gh_archive: "{{ gh_archive_dir }}.tar.gz"
 gh_archive_url: https://github.com/cli/cli/releases/download/v{{ gh_version }}/{{ gh_archive }}
 
+gcloud_version_default: 575.0.0
+gcloud_version: "{{ home.gcloud_version | default(gcloud_version_default) }}"
+gcloud_archive_dir: google-cloud-sdk
+gcloud_install_dir_name: "{{ gcloud_archive_dir }}-{{ gcloud_version }}"
+gcloud_install_dir: "{{ home_local }}/{{ gcloud_install_dir_name }}"
+gcloud_archive: google-cloud-cli-{{ gcloud_version }}-linux-x86_64.tar.gz
+gcloud_archive_url: https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/{{ gcloud_archive }}
+gcloud_bin_names:
+  - bq
+  - docker-credential-gcloud
+  - gcloud
+  - gcloud-crc32c
+  - gsutil
+
 go_bin: '{{ ansible_facts["user_dir"] }}/go/bin'
 go_version_default: 1.26.2
 go_version: "{{ home.go_version | default(go_version_default) }}"

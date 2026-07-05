@@ -1,0 +1,45 @@
+---
+- name: check if gcloud is installed
+  ansible.builtin.command:
+    argv:
+      - '{{ gcloud_install_dir }}/bin/gcloud'
+      - version
+  failed_when: false
+  changed_when: false
+  register: gcloud_version_cmd
+
+- name: download Google Cloud CLI
+  ansible.builtin.get_url:
+    url: '{{ gcloud_archive_url }}'
+    dest: /tmp
+  when: gcloud_version not in gcloud_version_cmd.stdout
+  register: gcloud_download
+
+- name: unarchive Google Cloud CLI
+  ansible.builtin.unarchive:
+    src: /tmp/{{ gcloud_archive }}
+    dest: '{{ home_local }}'
+    extra_opts:
+      - --xform
+      - 's|^{{ gcloud_archive_dir }}|{{ gcloud_install_dir_name }}|'
+  when: gcloud_version not in gcloud_version_cmd.stdout
+
+- name: clean up Google Cloud CLI archive
+  ansible.builtin.file:
+    path: /tmp/{{ gcloud_archive }}
+    state: absent
+
+- name: create Google Cloud CLI symlinks
+  ansible.builtin.file:
+    src: '{{ gcloud_install_dir }}/bin/{{ item }}'
+    dest: '{{ home_local_bin }}/{{ item }}'
+    state: link
+    force: true
+  loop: '{{ gcloud_bin_names }}'
+
+- name: link Google Cloud CLI bash completions
+  ansible.builtin.file:
+    src: '{{ gcloud_install_dir }}/completion.bash.inc'
+    dest: '{{ home_local_share_bash_completion }}/google-cloud-sdk.bash'
+    state: link
+    force: true

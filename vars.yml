@@ -5,6 +5,7 @@ home:
   git_config:
     user.email: rjosephwright@gmail.com
     user.name: Joseph Wright
+  gcloud_version: 575.0.0
   npm_packages:
     - '@github/copilot-language-server'
     - bash-language-server

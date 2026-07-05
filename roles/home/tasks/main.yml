@@ -1,9 +1,12 @@
 ---
-- name: ensure local bin directory is present
+- name: ensure home directories are present
   ansible.builtin.file:
-    dest: '{{ home_local_bin }}'
+    dest: '{{ item }}'
     mode: '0755'
     state: directory
+  loop:
+    - '{{ home_local_bin }}'
+    - '{{ home_local_share_bash_completion }}'
 
 - name: remap caps lock to an additional control key
   community.general.dconf:
@@ -55,6 +58,8 @@
 - include_tasks: aws_iam_auth.yml
 
 - include_tasks: gh.yml
+
+- include_tasks: gcloud.yml
 
 - include_tasks: go.yml
 
